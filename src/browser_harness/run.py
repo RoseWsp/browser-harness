@@ -1,5 +1,13 @@
 import os, sys, urllib.request
 
+# Hide the console window on Windows as soon as possible, so every CLI invocation
+# doesn't flash a cmd.exe-style console box that interrupts the user's workflow.
+if sys.platform == "win32":
+    import ctypes
+    ctypes.windll.user32.ShowWindow(
+        ctypes.windll.kernel32.GetConsoleWindow(), 0  # SW_HIDE
+    )
+
 # Windows default stdout encoding is cp1252, which can't encode the 🟢 marker
 # helpers prepend to tab titles (or anything else outside Latin-1). Force UTF-8
 # so `print(page_info())` doesn't UnicodeEncodeError on Windows. Issue #124(4).
